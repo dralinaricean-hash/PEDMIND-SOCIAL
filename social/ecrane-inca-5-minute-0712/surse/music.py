@@ -1,7 +1,7 @@
 """Muzică liniștitoare compusă în cod (fără drepturi de autor), 75 s, 44.1 kHz stereo."""
 import numpy as np, wave
 
-SR = 44100; DUR = 75
+SR = 44100; DUR = 86
 t = np.arange(int(SR * DUR)) / SR
 out = np.zeros((len(t), 2))
 
