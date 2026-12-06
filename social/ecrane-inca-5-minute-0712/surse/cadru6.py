@@ -17,8 +17,8 @@ def frame6(platform):
     card(img, d, 80, y, 920, 170, ic_bookmark, "Salvează", "ca să ai pașii la îndemână."); y += 190
     card(img, d, 80, y, 920, 170, ic_send, "Trimite", "celuilalt părinte."); y += 220
     sf = F(INR, 24)
-    for ln in ["Surse: Hiniker, Suh, Cao & Kientz (2016), CHI '16;",
-               "American Academy of Pediatrics (2026), Pediatrics.",
+    for ln in ["Sursa: American Academy of Pediatrics (2026),",
+               "Digital ecosystems, children, and adolescents. Pediatrics.",
                "Postare realizată cu ajutorul AI."]:
         d.text((80, y), ln, font=sf, fill=GREY); y += 34
     return img

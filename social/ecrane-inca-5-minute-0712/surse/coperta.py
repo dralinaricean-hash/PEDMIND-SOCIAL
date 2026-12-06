@@ -79,7 +79,7 @@ def frame(platform):
         signature(img, 70); y = 300
     else:
         y = 280
-    d.text((80, y), "ECRANE · COPII 3–11 ANI", font=F(INS, 30), fill=ACC_TXT)
+    d.text((80, y), "ECRANE · COPII 5–11 ANI", font=F(INS, 30), fill=ACC_TXT)
     y += 66
     d.text((80, y), "„Încă 5 minute.”", font=lora(118, 700), fill=TXT)
     y += 158
