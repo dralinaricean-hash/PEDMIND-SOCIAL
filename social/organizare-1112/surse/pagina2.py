@@ -1,5 +1,6 @@
 """Carusel „Organizarea se învață” (11 dec 2026) — imaginea 2/5: o problemă pe rând, un loc fix.
-Sus: ușa frigiderului (inox) cu un singur post-it „Săptămâna asta: doar cheile.” (pe 3 rânduri). Jos: titlu Lora + text Inter.
+Sus: holul de la intrare (hol.py), desenat din cod în stilul cerut, cu lumină, umbre și texturi (pereți verzi, ușă deschisă la culoare, consolă închisă,
+bolul cu chei pe consolă, breloc mare galben) și post-it-ul „Săptămâna asta: doar cheile.”. Jos: titlu Lora + text Inter.
 Folosește desenele din coperta.py. Aceeași imagine pentru FB și IG (margini 80 px).
 Utilizare: python3 pagina2.py LOGO OUT_DIR"""
 import sys
@@ -22,15 +23,19 @@ def wrap(d, text, font, width):
     return out
 
 
+import hol
+
+SC_H = 540  # înălțimea scenei
+
 def page():
-    c.FRIDGE_B = 540
     img = Image.new("RGB", (W, H), c.BG)
-    c.fridge(img)
-    n = c.note(["Săptămâna", "asta: doar", "cheile."], "#F4CB2C", None, -3, seed=11)
-    img.paste(n, (620 - n.width // 2, 285 - n.height // 2), n)
+    hol.hallway(img, W, SC_H)
+    n = c.note(["Săptămâna", "asta: doar", "cheile."], "#F4CB2C", None, -4, seed=11)
+    n = n.resize((int(n.width * 0.56), int(n.height * 0.56)), Image.LANCZOS)
+    img.paste(n, (410 - n.width // 2, 165 - n.height // 2), n)
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, 14), fill=c.GREEN)
-    d.text((W - M, 44), "2/5", font=c.F(c.INS, 26), fill=c.GREY, anchor="ra")
+    d.text((W - M, 44), "2/5", font=c.F(c.INS, 26), fill="#F4F1EA", anchor="ra")
 
     d.text((M, 610), "PASUL 1 · UN SINGUR LUCRU", font=c.F(c.INS, 28), fill=c.ACC_TXT)
     tf = c.lora(66, 600)

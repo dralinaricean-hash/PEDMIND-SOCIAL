@@ -3,7 +3,7 @@ Totul desenat din cod (Pillow): ușa frigiderului, post-it-uri liniate pe inox, 
 Fără fotografii, fără Canva, fără imagini generate cu IA.
 FB: margini laterale 130 px, fără „glisează”. IG: margini 80 px, cu „glisează”.
 Utilizare: python3 coperta.py LOGO OUT_DIR FOTO_GABRIELA [fb ig]
-Semnătura jos-stânga: Gabriela Borș (fotografie reală, ovală, cadru strâns fără mâini, contur verde), nume și titlu."""
+Semnătura jos-stânga: Gabriela Borș (fotografie reală, ovală, cadru strâns fără mâini, contur verde), nume și titlu („Psihologie clinică” / „Consiliere psihologică”)."""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -143,8 +143,9 @@ def signature(img, mx, y):
     img.paste(ring, (mx, y), ring)
     d = ImageDraw.Draw(img)
     tx = mx + ow + 36
-    d.text((tx, y + 46), "Gabriela Borș", font=F("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 32), fill=TXT)
-    d.text((tx, y + 90), "Psihologie clinică", font=F(INR, 26), fill=GREY)
+    d.text((tx, y + 30), "Gabriela Borș", font=F("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 32), fill=TXT)
+    d.text((tx, y + 74), "Psihologie clinică", font=F(INR, 26), fill=GREY)
+    d.text((tx, y + 108), "Consiliere psihologică", font=F(INR, 26), fill=GREY)
 
 
 def frame(platform):
